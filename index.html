@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario de Tareas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Tareas</h1>
+      <div class="calendar-nav">
+        <button id="prev-month" class="nav-btn" aria-label="Mes anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <!-- Actualizado el id y label para mostrar el mes -->
+        <span id="current-month" class="period-label"></span>
+        <button id="next-month" class="nav-btn" aria-label="Mes siguiente">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18l6-6-6-6"/>
+          </svg>
+        </button>
+        <button id="today-btn" class="today-btn">Hoy</button>
+      </div>
+    </header>
+
+    <!-- Nueva estructura para vista mensual con cabecera de días -->
+    <div class="month-view">
+      <div class="weekday-header">
+        <span>Lun</span>
+        <span>Mar</span>
+        <span>Mié</span>
+        <span>Jue</span>
+        <span>Vie</span>
+        <span>Sáb</span>
+        <span>Dom</span>
+      </div>
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </div>
+
+    <!-- Modal para agregar/editar tarea -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-title">Nueva tarea</h2>
+          <button id="close-modal" class="close-btn" aria-label="Cerrar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <form id="task-form">
+          <input 
+            type="text" 
+            id="task-input" 
+            placeholder="Descripción de la tarea..." 
+            required
+            autocomplete="off"
+          >
+          <input type="hidden" id="task-date">
+          <input type="hidden" id="task-id">
+          <div class="modal-actions">
+            <button type="button" id="cancel-btn" class="btn btn-secondary">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
